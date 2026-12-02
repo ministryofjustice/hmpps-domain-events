@@ -1,0 +1,33 @@
+name: prison-users.user.accessible.caseloads.updated
+title: Prison Users API – a user accessible caseloads was updated
+contentType: application/json
+payload:
+  type: object
+  properties:
+    version:
+      const: 1
+    eventType:
+      const: prison-users.user.accessible.caseloads.updated
+    occurredAt:
+      type: string
+      format: date-time
+      example: 2023-12-05T12:34:56+00:00
+    description:
+      type: string
+      example: A prison user accessible caseloads has been updated
+    additionalInformation:
+      type: object
+      properties:
+        userId:
+          description: The ID of the user who owns the account
+          type: string
+          format: uuid
+          example: 11111111-2222-3333-4444-555555555555
+        legacyStaffId:
+          description: The legacy staff ID of the user who owns the account
+          type: integer
+          example: 12345
+        username:
+          description: The account username
+          type: string
+          example: ATURNER_GEN
