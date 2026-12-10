@@ -1,0 +1,73 @@
+name: core-person-record.probation.address.deleted
+title: core-person-record.probation.address.deleted
+summary: A probation address has been deleted for a person
+description: |
+  Published when an address is deleted for a probation person record in Core Person Record.
+  The SNS eventSource message attribute identifies the source of the change and is not
+  part of the JSON payload. This event does not include a detail URL.
+contentType: application/json
+payload:
+  type: object
+  required: [additionalInformation, description, eventType, occurredAt, personReference, version]
+  properties:
+    additionalInformation:
+      type: object
+      required: [cprAddressId]
+      properties:
+        cprAddressId:
+          type: string
+          format: uuid
+          description: The identifier of the deleted address in Core Person Record
+          example: 11111111-2222-3333-4444-555555555555
+        deliusAddressId:
+          type: [integer, 'null']
+          description: |
+            The Delius address identifier, when available for a change originating in
+            Core Person Record. It may be null or absent.
+          example: 12345
+    description:
+      type: string
+      const: A probation address has been deleted for a person
+    eventType:
+      type: string
+      const: core-person-record.probation.address.deleted
+    occurredAt:
+      type: string
+      format: date-time
+      description: The date and time the event occurred
+      example: '2026-10-06T11:00:00+01:00'
+    personReference:
+      type: object
+      required: [identifiers]
+      properties:
+        identifiers:
+          type: array
+          items:
+            type: object
+            required: [type, value]
+            properties:
+              type:
+                type: string
+                const: CRN
+              value:
+                type: string
+                description: The person's probation case reference number
+                example: X123456
+    version:
+      type: integer
+      description: Version of this event message
+      example: 1
+examples:
+  - name: Address deleted with a Delius address ID
+    payload:
+      eventType: core-person-record.probation.address.deleted
+      version: 1
+      occurredAt: '2026-10-06T11:00:00+01:00'
+      description: A probation address has been deleted for a person
+      personReference:
+        identifiers:
+          - type: CRN
+            value: X123456
+      additionalInformation:
+        cprAddressId: 11111111-2222-3333-4444-555555555555
+        deliusAddressId: 12345
