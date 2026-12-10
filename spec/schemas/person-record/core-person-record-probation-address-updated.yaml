@@ -1,0 +1,80 @@
+name: core-person-record.probation.address.updated
+title: core-person-record.probation.address.updated
+summary: A probation address has been updated for a person
+description: |
+  Published when an address is updated for a probation person record in Core Person Record.
+  The SNS eventSource message attribute identifies the source of the change and is not
+  part of the JSON payload. Access to the detail URL requires the
+  ROLE_CORE_PERSON_RECORD_API__RO role.
+contentType: application/json
+payload:
+  type: object
+  required: [additionalInformation, description, detailUrl, eventType, occurredAt, personReference, version]
+  properties:
+    additionalInformation:
+      type: object
+      required: [cprAddressId]
+      properties:
+        cprAddressId:
+          type: string
+          format: uuid
+          description: The identifier of the address in Core Person Record
+          example: 11111111-2222-3333-4444-555555555555
+        deliusAddressId:
+          type: [integer, 'null']
+          description: |
+            The Delius address identifier, when available for a change originating in
+            Core Person Record. It may be null or absent.
+          example: 12345
+    description:
+      type: string
+      const: A probation address has been updated for a person
+    detailUrl:
+      type: string
+      format: uri
+      description: URL to retrieve the address from Core Person Record
+      example: https://hmpps-person-record-dev.hmpps.service.justice.gov.uk/person/probation/X123456/address/11111111-2222-3333-4444-555555555555
+    eventType:
+      type: string
+      const: core-person-record.probation.address.updated
+    occurredAt:
+      type: string
+      format: date-time
+      description: The date and time the event occurred
+      example: '2026-10-06T10:50:53.828+01:00'
+    personReference:
+      type: object
+      required: [identifiers]
+      properties:
+        identifiers:
+          type: array
+          items:
+            type: object
+            required: [type, value]
+            properties:
+              type:
+                type: string
+                const: CRN
+              value:
+                type: string
+                description: The person's probation case reference number
+                example: X123456
+    version:
+      type: integer
+      description: Version of this event message
+      example: 1
+examples:
+  - name: Address updated with a Delius address ID
+    payload:
+      eventType: core-person-record.probation.address.updated
+      version: 1
+      occurredAt: '2026-10-06T10:50:53.828+01:00'
+      description: A probation address has been updated for a person
+      detailUrl: https://hmpps-person-record-dev.hmpps.service.justice.gov.uk/person/probation/X123456/address/11111111-2222-3333-4444-555555555555
+      personReference:
+        identifiers:
+          - type: CRN
+            value: X123456
+      additionalInformation:
+        cprAddressId: 11111111-2222-3333-4444-555555555555
+        deliusAddressId: 12345
