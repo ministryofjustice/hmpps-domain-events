@@ -1,30 +1,25 @@
-name: core-person-record.probation.record.updated
-title: core-person-record.probation.record.updated
-summary: A probation person record has been updated
+name: core-person-record.probation.record.deleted
+title: core-person-record.probation.record.deleted
+summary: A probation person record has been deleted
 description: |
-  Published when a probation person record changes in Core Person Record.
-  Access to the detail URL requires the ROLE_CORE_PERSON_RECORD_API__RO role.
+  Published when a probation person record is deleted from Core Person Record.
+  This event does not include a detail URL.
 contentType: application/json
 payload:
   type: object
-  required: [description, detailUrl, eventType, occurredAt, personReference, version]
+  required: [description, eventType, occurredAt, personReference, version]
   properties:
     description:
       type: string
-      const: A probation person record has been updated
-    detailUrl:
-      type: string
-      format: uri
-      description: URL to retrieve the probation person record from Core Person Record
-      example: https://hmpps-person-record-dev.hmpps.service.justice.gov.uk/person/probation/X123456
+      const: A probation person record has been deleted
     eventType:
       type: string
-      const: core-person-record.probation.record.updated
+      const: core-person-record.probation.record.deleted
     occurredAt:
       type: string
       format: date-time
       description: The date and time the event occurred
-      example: '2026-10-06T10:50:53.828+01:00'
+      example: '2026-10-06T11:00:00+01:00'
     personReference:
       type: object
       required: [identifiers]
@@ -47,13 +42,12 @@ payload:
       description: Version of this event message
       example: 1
 examples:
-  - name: Probation person record updated
+  - name: Probation person record deleted
     payload:
-      eventType: core-person-record.probation.record.updated
+      eventType: core-person-record.probation.record.deleted
       version: 1
-      occurredAt: '2026-10-06T10:50:53.828+01:00'
-      description: A probation person record has been updated
-      detailUrl: https://hmpps-person-record-dev.hmpps.service.justice.gov.uk/person/probation/X123456
+      occurredAt: '2026-10-06T11:00:00+01:00'
+      description: A probation person record has been deleted
       personReference:
         identifiers:
           - type: CRN
