@@ -1,0 +1,54 @@
+name: core-person-record.probation.record.deleted
+title: core-person-record.probation.record.deleted
+summary: A probation person record has been deleted
+description: |
+  Published when a probation person record is deleted from Core Person Record.
+  This event does not include a detail URL.
+contentType: application/json
+payload:
+  type: object
+  required: [description, eventType, occurredAt, personReference, version]
+  properties:
+    description:
+      type: string
+      const: A probation person record has been deleted
+    eventType:
+      type: string
+      const: core-person-record.probation.record.deleted
+    occurredAt:
+      type: string
+      format: date-time
+      description: The date and time the event occurred
+      example: '2026-10-06T11:00:00+01:00'
+    personReference:
+      type: object
+      required: [identifiers]
+      properties:
+        identifiers:
+          type: array
+          items:
+            type: object
+            required: [type, value]
+            properties:
+              type:
+                type: string
+                const: CRN
+              value:
+                type: string
+                description: The person's probation case reference number
+                example: X123456
+    version:
+      type: integer
+      description: Version of this event message
+      example: 1
+examples:
+  - name: Probation person record deleted
+    payload:
+      eventType: core-person-record.probation.record.deleted
+      version: 1
+      occurredAt: '2026-10-06T11:00:00+01:00'
+      description: A probation person record has been deleted
+      personReference:
+        identifiers:
+          - type: CRN
+            value: X123456
