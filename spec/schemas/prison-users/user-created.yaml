@@ -1,5 +1,5 @@
-name: prison-users.user.local.admin.user.created
-title: Prison Users API – a local admin user account was created
+name: prison-users.user.created
+title: Prison Users API – a user account was created
 contentType: application/json
 payload:
   type: object
@@ -7,14 +7,14 @@ payload:
     version:
       const: 1
     eventType:
-      const: prison-users.user.local.admin.user.created
+      const: prison-users.user.created
     occurredAt:
       type: string
       format: date-time
       example: 2023-12-05T12:34:56+00:00
     description:
       type: string
-      example: A local admin user account has been created
+      example: A user account has been created
     additionalInformation:
       type: object
       properties:
