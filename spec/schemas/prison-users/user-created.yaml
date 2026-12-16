@@ -1,5 +1,5 @@
 name: prison-users.user.created
-title: Prison Users API – a user account was created
+title: Prison Users API – a prison user was created
 contentType: application/json
 payload:
   type: object
@@ -14,7 +14,7 @@ payload:
       example: 2023-12-05T12:34:56+00:00
     description:
       type: string
-      example: A user account has been created
+      example: A prison user has been created
     additionalInformation:
       type: object
       properties:
