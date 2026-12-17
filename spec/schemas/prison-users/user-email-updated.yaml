@@ -30,4 +30,4 @@ payload:
         username:
           description: The account username
           type: string
-          example: ATURNER_GEN
+          example: Not applicable to this event, will be null
