@@ -27,7 +27,3 @@ payload:
           description: The legacy staff ID of the user
           type: integer
           example: 12345
-        username:
-          description: The account username
-          type: string
-          example: Not applicable to this event, will be null
