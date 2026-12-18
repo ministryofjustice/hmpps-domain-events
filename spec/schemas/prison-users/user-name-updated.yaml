@@ -27,7 +27,3 @@ payload:
           description: The legacy staff ID of the user
           type: integer
           example: 12345
-        username:
-          description: The account username
-          type: string
-          example: ATURNER_GEN
