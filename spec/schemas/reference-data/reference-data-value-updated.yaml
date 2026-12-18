@@ -1,0 +1,68 @@
+name: reference-data-value-updated
+title: reference-data-value-updated
+summary: A reference data value has been updated
+description: |
+  Published when a reference data value is updated. Access to the detail URL requires the
+  ROLE_REFERENCE_DATA_API__RO role.
+contentType: application/json
+payload:
+  type: object
+  required: [additionalInformation, description, detailUrl, eventType, occurredAt, notificationId, version]
+  properties:
+    additionalInformation:
+      type: object
+      required: [type, value, fromVersion, toVersion]
+      properties:
+        type:
+          type: string
+          description: The identifier of the reference data type to which this value belongs.
+          example: local-authority-areas
+        value:
+          type: string
+          description: The identifier of the value created
+          example: LEEDS
+        fromVersion:
+          type: string
+          description: The version of the reference data value before the change
+          example: 6
+        toVersion:
+          type: string
+          description: The version of the reference data value after the change
+          example: 7
+    description:
+      type: string
+      const: A reference data value has been updated
+    detailUrl:
+      type: string
+      format: uri
+      description: URL to retrieve a description of the changes
+      example: https://hmpps-person-record-dev.hmpps.service.justice.gov.uk/reference-data/types/local-authority-areas/values/LEEDS/changes?fromVersion=5&toVersion=6
+    eventType:
+      type: string
+      const: reference-data.value.updated
+    occurredAt:
+      type: string
+      format: date-time
+      description: The date and time the event occurred
+      example: '2026-10-06T10:46:42.163+01:00'
+    version:
+      type: integer
+      description: Version of this event message
+      example: 1
+    notificationId:
+      type: string
+      description: Event notifications are delivered on an at-least-once basis. Consumers must ensure idempotent 
+        processing by using the event UUID to identify and ignore duplicate deliveries.
+      example: 9ef0e5ca-a5cc-4345-9cf3-02fa2e996a95
+examples:
+  - name: Reference data value updated
+    payload:
+      eventType: reference-data.type.updated
+      version: 1
+      occurredAt: '2026-10-06T10:46:42.163+01:00'
+      description: A reference data value has been updated
+      "additionalInformation": {
+        "type": "move-on",
+        "value": "LEEDS"
+      }
+      detailUrl: https://hmpps-person-record-dev.hmpps.service.justice.gov.uk/reference-data/types/local-authority-areas/values/LEEDS/changes?fromVersion=5&toVersion=6
