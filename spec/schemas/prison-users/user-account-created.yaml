@@ -1,5 +1,5 @@
-name: prison-users.user.linked.local.admin.account.created
-title: Prison Users API – a user linked local admin account was created
+name: prison-users.user.account.created
+title: Prison Users API – a user account was created
 contentType: application/json
 payload:
   type: object
@@ -7,14 +7,14 @@ payload:
     version:
       const: 1
     eventType:
-      const: prison-users.user.linked.local.admin.account.created
+      const: prison-users.user.account.created
     occurredAt:
       type: string
       format: date-time
       example: 2023-12-05T12:34:56+00:00
     description:
       type: string
-      example: A prison user linked local admin account has been created
+      example: A prison user account has been created
     additionalInformation:
       type: object
       properties:
